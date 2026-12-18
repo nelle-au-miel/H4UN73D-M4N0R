@@ -13,3 +13,23 @@ export async function connexion(courriel, motDePasse) {
   const reponse = await api.post('/connexion', { courriel, motDePasse })
   return reponse.data
 }
+
+export async function creerPartie() {
+  const reponse = await api.post('/parties')
+  return reponse.data
+}
+
+export async function partieCourante() {
+  const reponse = await api.get('/parties/courante')
+  return reponse.data
+}
+
+export async function seDeplacer(partieId, salleId) {
+  const reponse = await api.post(`/parties/${partieId}/deplacements`, { salle_id: salleId })
+  return reponse.data
+}
+
+export async function abandonner(partieId) {
+  const reponse = await api.put(`/parties/${partieId}/abandon`)
+  return reponse.data
+}
