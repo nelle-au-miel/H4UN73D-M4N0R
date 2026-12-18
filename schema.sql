@@ -1,6 +1,9 @@
 -- H4UN73D M4N0R : création des tables
 -- Base de donnée : haunted_manor
 
+CREATE DATABASE IF NOT EXISTS haunted_manor CHARACTER SET utf8mb4;
+USE haunted_manor;
+
 DROP TABLE IF EXISTS deplacements;
 DROP TABLE IF EXISTS parties;
 DROP TABLE IF EXISTS passages;
