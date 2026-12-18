@@ -165,4 +165,14 @@ router.put('/:id/abandon', authentifier, async (req, res) => {
   res.json({ statut: 'terminee', resultat: 'abandon', score: 0 });
 });
 
+router.get('/', authentifier, async (req, res) => {
+  const [lignes] = await db.query(
+    `SELECT id, resultat, score, courage, tours_restants, cree_le
+     FROM parties WHERE utilisateur_id = ? AND statut = 'terminee'
+     ORDER BY cree_le DESC`,
+    [req.utilisateur.id]
+  );
+  res.json(lignes);
+});
+
 export default router;
