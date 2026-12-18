@@ -48,3 +48,22 @@ export async function classement() {
   const reponse = await api.get('/classement')
   return reponse.data
 }
+
+export async function listerSalles() {
+  const reponse = await api.get('/salles')
+  return reponse.data
+}
+
+export async function creerSalle(salle) {
+  const reponse = await api.post('/salles', salle)
+  return reponse.data
+}
+
+export async function modifierSalle(id, salle) {
+  const reponse = await api.put(`/salles/${id}`, salle)
+  return reponse.data
+}
+
+export async function supprimerSalle(id) {
+  await api.delete(`/salles/${id}`)
+}

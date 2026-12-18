@@ -23,6 +23,9 @@ function deconnexion() {
     <RouterLink to="/partie">Jouer</RouterLink> |
     <RouterLink to="/classement">Classement</RouterLink> |
     <RouterLink to="/historique">Historique</RouterLink> |
+    <template v-if="utilisateur.role === 'admin'">
+      <RouterLink to="/admin">Admin</RouterLink> |
+    </template>
     {{ utilisateur.courriel }}
     <button @click="deconnexion">Se déconnecter</button>
   </nav>

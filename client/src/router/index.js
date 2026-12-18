@@ -5,6 +5,7 @@ import PartieView from '../views/PartieView.vue'
 import ClassementView from '../views/ClassementView.vue'
 import HistoriqueView from '../views/HistoriqueView.vue'
 import IntrouvableView from '../views/IntrouvableView.vue'
+import AdminView from '../views/AdminView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -15,14 +16,18 @@ const router = createRouter({
     { path: '/partie', component: PartieView, meta: { connecte: true } },
     { path: '/classement', component: ClassementView, meta: { connecte: true } },
     { path: '/historique', component: HistoriqueView, meta: { connecte: true } },
+    { path: '/admin', component: AdminView, meta: { connecte: true, admin: true } },
     { path: '/:chemin(.*)*', component: IntrouvableView },
   ],
 })
 
-// Les écrans marqués « connecte » exigent un jeton
 router.beforeEach((to) => {
   if (to.meta.connecte && !localStorage.getItem('jeton')) {
     return '/connexion'
+  }
+  if (to.meta.admin) {
+    const utilisateur = JSON.parse(localStorage.getItem('utilisateur') || 'null')
+    if (utilisateur?.role !== 'admin') return '/partie'
   }
 })
 

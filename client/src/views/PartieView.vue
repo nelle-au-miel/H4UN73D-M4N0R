@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { creerPartie, partieCourante, seDeplacer, abandonner } from '../api.js'
+import CarteSalle from '../components/CarteSalle.vue'
 
 const router = useRouter()
 const partie = ref(null)   // la partie en cours, ou null
@@ -66,8 +67,7 @@ onMounted(charger)
   <div v-if="partie">
     <p>Courage : {{ partie.courage }} / 100 · Tours restants : {{ partie.tours_restants }}
       · Clé : {{ partie.a_la_cle ? '🔑 oui' : 'non' }}</p>
-    <h2>{{ partie.salle.nom }}</h2>
-    <p>{{ partie.salle.description }}</p>
+    <CarteSalle :salle="partie.salle" />
     <p v-if="message">{{ message }}</p>
     <p v-if="erreur">{{ erreur }}</p>
 
