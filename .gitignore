@@ -1,2 +1,7 @@
 node_modules
 .env
+serveur/connexion.json
+serveur/admin.json
+serveur/inscription.json
+serveur/coup.json
+serveur/salle.json
