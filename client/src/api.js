@@ -33,3 +33,18 @@ export async function abandonner(partieId) {
   const reponse = await api.put(`/parties/${partieId}/abandon`)
   return reponse.data
 }
+
+export async function inscription(courriel, motDePasse) {
+  const reponse = await api.post('/inscription', { courriel, motDePasse })
+  return reponse.data
+}
+
+export async function historique() {
+  const reponse = await api.get('/parties')
+  return reponse.data
+}
+
+export async function classement() {
+  const reponse = await api.get('/classement')
+  return reponse.data
+}

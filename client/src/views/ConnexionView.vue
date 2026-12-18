@@ -13,6 +13,7 @@ async function envoyer() {
   try {
     const donnees = await connexion(courriel.value, motDePasse.value)
     localStorage.setItem('jeton', donnees.jeton)
+    localStorage.setItem('utilisateur', JSON.stringify(donnees.utilisateur))
     router.push('/partie')
   } catch (e) {
     erreur.value = e.response?.data?.erreur ?? 'Erreur de connexion.'
@@ -28,4 +29,5 @@ async function envoyer() {
     <button type="submit">Se connecter</button>
   </form>
   <p v-if="erreur">{{ erreur }}</p>
+  <p>Pas de compte ? <RouterLink to="/inscription">S'inscrire</RouterLink></p>
 </template>
