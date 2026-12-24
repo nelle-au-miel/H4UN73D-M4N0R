@@ -1,10 +1,17 @@
 # H4UN73D M4N0R
+De : Jaynelle Latortue-R.
+
 Jeu web où tu explore un manoir, trouve la clé et sors en 15 tours
 sans perdre tout ton courage. Une pièce piège est tirée au hasard à chaque partie.
 
-## Prérequis
-- Node.js (version 20 ou plus récente)
-- XAMPP, pour MySQL et phpMyAdmin
+## Fonctionnalités clés
+- Inscription et connexion
+- Partie au tour par tour : déplacement entre salles, courage, clé, 15 tours, abandon
+- Victoire, défaite ou abandon, avec un score calculé par le serveur
+- Pièce piège tirée au hasard à chaque partie
+- Historique des parties du joueur et classement des meilleurs scores
+- Rôle administrateur : créer, modifier et supprimer les salles du manoir
+- Validation côté serveur avec erreurs par champ, réponses JSON, codes 401 et 403
 
 ## Installation
 
