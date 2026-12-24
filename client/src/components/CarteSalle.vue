@@ -18,5 +18,13 @@ defineProps({
 </template>
 
 <style scoped>
-.carte { border: 1px solid #888; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+.carte {
+  width: min(100%, 520px);
+  box-sizing: border-box;
+  border: 1px solid #888;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px auto;
+  background: rgba(0, 0, 0, .35);
+}
 </style>

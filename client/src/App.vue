@@ -31,3 +31,22 @@ function deconnexion() {
   </nav>
   <RouterView />
 </template>
+
+<style>
+body {
+  background: #0d0d12;
+  color: #ddd;
+  font-family: Georgia, serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+  text-align: center;
+}
+nav { margin-bottom: 16px; }
+a { color: #f0d9a0; }
+input { margin: 4px; padding: 6px; }
+form { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+table { margin: 0 auto; }
+th, td { padding: 4px 14px; }
+ul { display: inline-block; text-align: left; }
+</style>
