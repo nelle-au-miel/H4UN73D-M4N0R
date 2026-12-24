@@ -74,7 +74,7 @@ onMounted(charger)
     <h2>{{ idEnEdition ? 'Modifier la salle' : 'Nouvelle salle' }}</h2>
     <input v-model="form.nom" placeholder="Nom" />
     <span v-if="erreurs.nom">{{ erreurs.nom }}</span>
-    <input v-model="form.description" placeholder="Description" />
+    <textarea v-model="form.description" placeholder="Description" rows="4"></textarea>
     <span v-if="erreurs.description">{{ erreurs.description }}</span>
     <input v-model.number="form.effet_courage" type="number" placeholder="Effet sur le courage" />
     <span v-if="erreurs.effet_courage">{{ erreurs.effet_courage }}</span>
@@ -90,3 +90,20 @@ onMounted(charger)
     <button @click="supprimer(salle)">Supprimer</button>
   </CarteSalle>
 </template>
+
+<style scoped>
+input:not([type='checkbox']),
+textarea {
+  width: 500px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 4px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+textarea { resize: vertical; }
+input[type='number'] {
+  width: 80px;
+}
+</style>
