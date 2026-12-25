@@ -37,6 +37,7 @@ async function envoyer() {
       <input v-model="courriel" type="email" placeholder="Courriel" />
       <span v-if="erreurs.courriel" class="erreur">{{ erreurs.courriel }}</span>
       <input v-model="motDePasse" type="password" placeholder="Mot de passe (8 caractères min.)" />
+      <input v-model="confirmation" type="password" placeholder="Confirmer le mot de passe" />
       <span v-if="erreurs.motDePasse" class="erreur">{{ erreurs.motDePasse }}</span>
       <button type="submit">Créer mon compte</button>
     </form>
