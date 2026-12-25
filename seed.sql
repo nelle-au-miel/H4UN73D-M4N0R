@@ -16,3 +16,8 @@ INSERT INTO passages (depart_id, arrivee_id) VALUES
   (2, 4), (4, 2),
   (3, 5), (5, 3),
   (4, 6), (6, 4);
+
+-- Comptes de démonstration (mot de passe : motdepasse123, haché avec bcrypt)
+INSERT INTO utilisateurs (courriel, mot_de_passe_hache, role) VALUES
+('admin@exemple.com',  '$2b$12$W.NlZmLBY3BF364cFQxUSOPI1gv4qmXMbmRTpSt5a4lMiZpHG/nSq', 'admin'),
+('joueur@exemple.com', '$2b$12$W.NlZmLBY3BF364cFQxUSOPI1gv4qmXMbmRTpSt5a4lMiZpHG/nSq', 'joueur');
